@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-221520-BD55-BercziSimpleBinarySingletonTwoColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "faab882a8846c0b17d83e39af6d0ccf604574eccd14b405c6aea887b20f528de",
+      "source": {
+        "revision": "cd63b11a57b4fda8c898554897e59b4533f92de6",
+        "path": "README.md",
+        "sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc",
+        "authors": [
+          "Kristóf Bérczi",
+          "Karthekeyan Chandrasekaran",
+          "Tamás Király",
+          "Daniel P. Szabo"
+        ],
+        "locator": "arXiv:2612.26857v1, Section 7, item 3, page 23, simple binary two-color clause",
+        "prior_credit": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo posed the simple binary question in item 3. The binary example in their Appendix A has a parallel pair. Trureturing’s Lean result uses a simple binary matroid of rank six on thirteen elements. It verifies two independent color classes after each deletion and rules out a single coloring compatible with both."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $M$ be a finite simple binary matroid on $E$, and let $x,y\\in E$ be distinct. Suppose each of $E\\setminus\\{x\\}$ and $E\\setminus\\{y\\}$ can be partitioned into two independent sets of $M$.\n\nMust there be one partition $E=A\\sqcup B$ such that $A\\setminus\\{x\\}$, $B\\setminus\\{x\\}$, $A\\setminus\\{y\\}$ and $B\\setminus\\{y\\}$ are all independent in $M$?",
+          "title": "Bérczi et al.’s singleton two-color question for simple binary matroids",
+          "value": "The question tests whether the graphic singleton theorem with two colors extends to all simple binary matroids. The pinned refutation reaches the simple case with distinct nonzero columns. The graphic question for three or more colors and the two-color questions for regular and paving matroids are separate clauses of item 3."
+        },
+        "zh": {
+          "statement": "设 $M$ 是基集为 $E$ 的有限简单二元拟阵，$x,y\\in E$ 互异。假设 $E\\setminus\\{x\\}$ 和 $E\\setminus\\{y\\}$ 各自都能分成 $M$ 的两个独立集。\n\n是否存在同一个划分 $E=A\\sqcup B$，使 $A\\setminus\\{x\\}$、$B\\setminus\\{x\\}$、$A\\setminus\\{y\\}$ 与 $B\\setminus\\{y\\}$ 都是 $M$ 的独立集？",
+          "title": "Bérczi 等人关于简单二元拟阵单元素删除的二着色问题",
+          "value": "这一问题考察图拟阵的单元素删除二着色定理能否推广到所有简单二元拟阵。所引 Lean 反证使用两两不同的非零列向量，因此适用于简单情形。图拟阵使用三种及以上颜色的问题，以及正则拟阵与铺砌拟阵的二着色问题，都是第 3 项中的独立问题。"
+        }
+      }
+    }
+  }
 }
