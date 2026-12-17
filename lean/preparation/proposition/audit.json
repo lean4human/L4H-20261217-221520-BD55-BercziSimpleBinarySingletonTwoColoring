@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The same-element case follows by extending a coloring of the common deletion with an arbitrary color on the removed element, as in Section 2.2. Fewer than two ground elements leave no distinct pair.",
+      "clause": "finite-simple-binary-domain-and-distinct-marks",
+      "conclusion": "The universally quantified representations cover all finite simple binary matroids. Neither the coordinate dimension nor the number of elements is fixed by the proposition.",
+      "definitions": "Simplicity excludes loops and parallel pairs. Binarity means representability over the field with two elements. Decidable equality on a finite carrier allows the marked element to be removed from a finite set.",
+      "dependencies": "Choosing coordinates for the span of a binary representation and relabeling the finite carrier preserve the matroid's independent sets.",
+      "hypotheses": "Section 2.1 assumes finite matroids. Section 7 item 3 specifies simple binary matroids with two colors in the singleton setting of Theorem 1.5.",
+      "nonvacuity": "Take the two coordinate unit columns in dimension two and mark both elements. The thirteen-element rank-six counterexample also belongs to the quantified domain.",
+      "quantifiers": "The proposition first chooses a finite ground set, a natural coordinate dimension and a column for each ground element. It then assumes nonzero columns and injectivity, and requires the implication for each ordered pair of distinct ground elements.",
+      "scope_and_credit": "The four authors named in the registration are the authors on the pinned arXiv paper. The form tag Open question records how the clause was posed. The registered subject and source tags identify matroid theory and a research paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is independent, and a singleton is independent under the nonzero-column assumption. The frozen assumptions also describe coincident marks. Their validity follows from the same extension argument as for one deletion, and the distinct-mark requirement leaves this case outside the quantified implication.",
+      "clause": "binary-representation-and-independence",
+      "conclusion": "The Lean independence predicate reads the matroid independence of the specified subset and the domain conditions express simplicity exactly.",
+      "definitions": "A family of columns is linearly independent when a linear combination equals zero only with every coefficient zero. Over the field with two elements, this is equivalent to every nonempty subset having a nonzero sum. Zero columns give loops. Equal nonzero columns at distinct indices give a parallel pair.",
+      "dependencies": "Mathlib provides linear independence over the field with two elements. The prior proof proves the equivalence between linear independence and the nonzero sums of nonempty subsets before using bitwise exclusive or to compute these sums.",
+      "hypotheses": "The column family is defined on the finite ground set and takes values in the chosen finite-dimensional binary coordinate space. The proposition requires all columns to be nonzero and pairwise distinct.",
+      "nonvacuity": "The thirteen columns in the formal witness are nonzero and pairwise distinct and have rank six. Appendix A uses nine elements of rank four and assigns the first marked element and the element named p the same nonzero column.",
+      "quantifiers": "For each chosen finite set of elements, independence is tested on the family of columns indexed by exactly that set. Nonzeroness is required at every index and injectivity applies to the whole column map.",
+      "scope_and_credit": "The publication cites Appendix A, Theorem A.1, page 25 as the binary example and Remark A.2 explicitly confirms the parallel pair. The simple-binary refutation is credited separately to Trureturing in English and Simplified Chinese.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An independent deletion admits a coloring that leaves one class empty. The choice of color on the element that is deleted has no effect on the test.",
+      "clause": "separate-colorings-of-singleton-deletions",
+      "conclusion": "Both deletion premises are preserved, including their separate choices of a partition.",
+      "definitions": "Removing one element from a subset and from its complement yields disjoint subsets with union equal to the ground set with that element removed. Every partition of the deletion arises this way because the removed element can be assigned to either class before restriction.",
+      "dependencies": "The finite-set complement and erasure implement restriction of both classes. The upstream proof checks the four bases and the claimed partitions in lines 151 through 174. Independent binary Gaussian elimination also verifies the ranks of all four sets.",
+      "hypotheses": "Each deletion is colored with two available colors. Every restricted class must be independent in the original matroid, which agrees with independence in the corresponding restriction.",
+      "nonvacuity": "The upstream witness uses the least significant six bits of each integer label as a column. After removing the column labeled one, one basis has labels two, four, eight, sixteen, seventeen and thirty-two. The other has seven, eleven, thirteen, fifteen, thirty-three and forty-eight. After removing the column labeled fifteen, one basis has labels one, two, four, thirteen, thirty-three and forty-eight. The other has seven, eight, eleven, sixteen, seventeen and thirty-two.",
+      "quantifiers": "For the first deletion there exists a first color class whose restriction and whose complement's restriction are independent. The second deletion has its own existential choice with the same pair of tests.",
+      "scope_and_credit": "Theorem 1.5 uses separate forest partitions after the two single-edge deletions. Both localizations accurately generalize those premises to independent sets in the simple binary class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full classes themselves may be dependent. If a class already avoids a given mark, the corresponding test checks the class unchanged. In the rank-six example each deletion leaves twelve elements, forcing two classes of six after the deletion and placing both marks in the original class of seven.",
+      "clause": "one-coherent-coloring-of-the-full-ground-set",
+      "conclusion": "There must be a common coloring after both singleton deletions. The formal counterexample satisfies both premises and denies precisely this conclusion.",
+      "definitions": "For each of the two classes, one test removes the first marked element and one test removes the second. Together they are exactly the two coherent-independence conditions of Definition 1.1 applied to each color.",
+      "dependencies": "The prior proof bounds independent-set cardinality by six, uses that bound to reduce to the smaller class, and checks the resulting finite family by kernel reduction. Its final theorem specializes the universal claim to this witness.",
+      "hypotheses": "The conclusion is conditional on both separate deletion colorings for the given simple binary matroid and pair of distinct marked elements.",
+      "nonvacuity": "There are four hundred sixty-two six-element subsets of the eleven unmarked elements in the rank-six witness. Choosing any one determines the other class as its complement. Independent elimination gives zero choices for which the smaller class and both restrictions of the larger class have rank six.",
+      "quantifiers": "There is one existentially chosen first class on the entire ground set. Its complement gives the second class. All four independence tests use this same choice.",
+      "scope_and_credit": "The two localizations both ask for the same partition and list the same four restrictions in the same order. The cited Trureturing result supplies the negative answer to the simple binary clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3c381d661df895079ab8530db2f7ea5954d6b18bd3974edc7a64b310c7d9a2f",
+  "repository": "lean4human/L4H-20261217-221520-BD55-BercziSimpleBinarySingletonTwoColoring",
+  "reviewer_operation": "site-review-S4ITwBAMeRjxNfQs20YQYvf0yp6HZ8lRIyUajh_ITTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 7 item 3 on page 23 asks whether Theorem 1.5 extends to simple binary matroids when two colors are available. Theorem 1.5 and Definition 1.1 together give the two separate deletion premises and the four independence tests on a single partition. Sections 2.1 and 2.2 supply finiteness and explain why coincident marks are automatic. The selected clause is complete. The question for graphic matroids with at least three colors, the two questions for regular and paving matroids, and the other numbered items are separate source questions.\n\nThe English title, statement, source and assumptions match the frozen manuscript, publication request, admin content and admin preview. The Simplified Chinese fields match between the request and the admin content, and preserve the same assumptions and question. Both localizations carry the same reference roles. The registration and tags agree on the work, the four proposers, the source location and the classification as an open question from a research paper in matroid theory. This records the form in the paper. The prior-solution credit records the later negative answer.\n\nBoth statements have the same twelve formula occurrences in the same order. KaTeX 0.19.1 reproduces all twenty-four saved statement renders. The visible spans and MathML agree on the two marks belonging to the ground set, both deletions, the disjoint union of the full ground set and all four class restrictions. The assumptions contain one formula per language. A fresh render of each gives a double-struck field symbol with subscript two.\n\nThe pinned GitHub files match the frozen manuscript and target byte for byte. The embedded Lean in the request and admin content is byte-identical to the frozen target and has the review-context digest. The official version-one arXiv PDF produces the supplied text byte for byte with layout preserved. The pinned Trureturing source matches Upstream.lean byte for byte.\n\nAppendix A on page 25 gives a rank-four, nine-element binary matroid in which both deletions split into two bases and three coherent colors are necessary and sufficient. Its first marked element and the element named p are parallel because their nonzero columns coincide. Remark A.2 explicitly identifies the pair and reports searches in specified small cases. The cited Lean witness has rank six on thirteen elements and meets simplicity. It has two bases after each deletion, and independent binary Gaussian elimination confirms that none of the four hundred sixty-two candidate smaller classes gives a coherent partition.\n\nThe pinned Trureturing result is declared on lines 242 through 246. The smaller-class search uses kernel reduction on line 213 and the witness impossibility proof is on lines 234 through 240. Lean 4.35.0 with cached Mathlib imports compiled the frozen target independently and accepted the pinned result directly as a proof of its negation, by definitional equality of the propositions. Both the upstream theorem and the bridge report the usual propositional extensionality, classical choice and quotient soundness axioms. The only changes for this local bridge were to place the imports first and append a declaration naming the upstream result at the frozen target type.",
+  "source_digest": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc",
+  "target_id": "proposition"
+}

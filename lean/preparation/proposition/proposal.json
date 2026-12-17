@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a finite simple binary matroid on $E$, and let $x,y\\in E$ be distinct.",
+      "id": "finite-simple-binary-domain-and-distinct-marks",
+      "lean_fragment": "/-- The simple binary, two-color clause of Section 7, item 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type) [Fintype E] [DecidableEq E] (d : ℕ) (v : E → Fin d → ZMod 2),\n    (∀ e, v e ≠ 0) → Function.Injective v → ∀ x y : E,\n    x ≠ y → BercziTwoColorable v x → BercziTwoColorable v y → BercziCoherentTwoColorable v x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A simple binary matroid has a representation by nonzero, pairwise distinct columns over $\\mathbb F_2$. Independence means linear independence of the corresponding columns. The target allows any finite ground set and any finite coordinate dimension. If the two marked elements coincide, a valid coloring of the common deletion extends to a coherent coloring by putting the deleted element into either class.",
+      "id": "binary-representation-and-independence",
+      "lean_fragment": "def BercziIndependent {ι : Type*} {d : ℕ} (v : ι → Fin d → ZMod 2) (s : Finset ι) : Prop :=\n  LinearIndependent (ZMod 2) (fun i : s => v i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose each of $E\\setminus\\{x\\}$ and $E\\setminus\\{y\\}$ can be partitioned into two independent sets of $M$.",
+      "id": "separate-colorings-of-singleton-deletions",
+      "lean_fragment": "variable {E : Type} [Fintype E] [DecidableEq E] {d : ℕ}\n\ndef BercziTwoColorable (v : E → Fin d → ZMod 2) (x : E) : Prop :=\n  ∃ s : Finset E, BercziIndependent v (s.erase x) ∧ BercziIndependent v (sᶜ.erase x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be one partition $E=A\\sqcup B$ such that $A\\setminus\\{x\\}$, $B\\setminus\\{x\\}$, $A\\setminus\\{y\\}$ and $B\\setminus\\{y\\}$ are all independent in $M$?",
+      "id": "one-coherent-coloring-of-the-full-ground-set",
+      "lean_fragment": "def BercziCoherentTwoColorable (v : E → Fin d → ZMod 2) (x y : E) : Prop :=\n  ∃ s : Finset E, (BercziIndependent v (s.erase x) ∧ BercziIndependent v (sᶜ.erase x)) ∧\n    BercziIndependent v (s.erase y) ∧ BercziIndependent v (sᶜ.erase y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd63b11a57b4fda8c898554897e59b4533f92de6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether, for any finite simple binary matroid and any two distinct marked elements, separate two-colorings after the two single-element deletions guarantee a single partition of the full ground set that works after either deletion. The formal answer is no. In the rank-six example each deletion partitions into two bases of six elements, and any common partition would have a six-element class avoiding both marked elements. The proof checks every possible such class and finds none that works.",
+      "credit": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo posed the question. Their Appendix A gives a rank-four binary example on nine elements in which two parallel elements have the same nonzero column. The cited Trureturing refutation gives a rank-six counterexample on thirteen elements whose columns are all nonzero and pairwise distinct.",
+      "motivation": "The paper proves that one two-coloring works after either of two single-edge deletions in a graph whenever each deletion separately admits a partition into two forests. The authors ask whether the same implication holds for every finite simple binary matroid, with independent sets playing the role of forests.",
+      "statement": "Let $M$ be a finite simple binary matroid on $E$, and let $x,y\\in E$ be distinct. Suppose each of $E\\setminus\\{x\\}$ and $E\\setminus\\{y\\}$ can be partitioned into two independent sets of $M$.\n\nMust there be one partition $E=A\\sqcup B$ such that $A\\setminus\\{x\\}$, $B\\setminus\\{x\\}$, $A\\setminus\\{y\\}$ and $B\\setminus\\{y\\}$ are all independent in $M$?",
+      "title": "Bérczi et al.’s singleton two-color question for simple binary matroids"
+    },
+    "zh": {
+      "contribution": "冻结命题问的是，对任意有限简单二元拟阵和任意两个不同的标记元素，若分别删去其中一个元素后都能二着色，是否存在基集的同一个划分，使它在两次删除后都给出两个独立集。形式化结果给出的答案是否定的。在秩为六的反例中，每次删除都能把剩余元素分成两个各有六个元素的基。若有适用于两次删除的同一个划分，其中一个颜色类就必须恰有六个元素，且避开两个标记元素。证明逐一检查了所有这样的颜色类，发现没有一个满足要求。",
+      "credit": "Kristóf Bérczi、Karthekeyan Chandrasekaran、Tamás Király 和 Daniel P. Szabo 提出了这一问题。他们在附录 A 中给出一个秩为四、有九个元素的二元拟阵例子，其中一对平行元素对应同一个非零列向量。所引 Trureturing 反证给出一个秩为六、有十三个元素的反例，其列向量全都非零且两两不同。",
+      "motivation": "论文证明，在图中分别删去两条指定边中的任意一条后，若各自的剩余边都能分成两个森林，就存在对两次删除都适用的同一种二着色。作者询问，把森林换成独立集后，这一结论是否对每个有限简单二元拟阵都成立。",
+      "statement": "设 $M$ 是基集为 $E$ 的有限简单二元拟阵，$x,y\\in E$ 互异。假设 $E\\setminus\\{x\\}$ 和 $E\\setminus\\{y\\}$ 各自都能分成 $M$ 的两个独立集。\n\n是否存在同一个划分 $E=A\\sqcup B$，使 $A\\setminus\\{x\\}$、$B\\setminus\\{x\\}$、$A\\setminus\\{y\\}$ 与 $B\\setminus\\{y\\}$ 都是 $M$ 的独立集？",
+      "title": "Bérczi 等人关于简单二元拟阵单元素删除的二着色问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-221520-BD55-BercziSimpleBinarySingletonTwoColoring",
+  "review_scope": {
+    "boundary_cases": "If both marks designate the same element, choose either class for that element in a coloring of the common deletion. Removing it recovers the coloring for both checks. A ground set with fewer than two elements supplies no pair of distinct marks. In zero coordinate dimensions every vector is zero, so the nonzero-column hypothesis allows only an empty ground set. If the full matroid already admits a partition into two independent classes, that partition works after both deletions by heredity of independence.",
+    "correspondence": {
+      "conclusion": "One partition of the full ground set must provide independent classes after removing the first marked element and after removing the second. This makes four independence conditions on the same two classes. The cited rank-six example falsifies this universal implication.",
+      "correspondence": "Every finite binary matroid is represented by a finite family of columns over the field with two elements. Choosing coordinates in their span gives a finite dimension. A zero column gives a loop, and two equal nonzero columns give parallel elements. Over this field two nonzero columns are proportional exactly when they are equal. Each partition on a deletion can be extended by placing the deleted element in either class, so the full-ground-set witness in the single-deletion definition adds no constraint. The coherent definition uses one full-ground-set witness for both deletions, as required by Definition 1.1.",
+      "definitions": "One column over the field with two elements represents each ground-set element. A subset is independent when its indexed columns are linearly independent. A color class and its complement encode a partition. Each deletion removes the marked element from whichever class contains it.",
+      "hypotheses": "The ground set is finite. Its columns are nonzero and pairwise distinct in an arbitrary finite coordinate dimension. The two marked elements are distinct. After removing the first marked element, the remaining set has a partition into two independent classes. After removing the second marked element, the remaining set also has such a partition. Each partition may be chosen separately.",
+      "reviewer": "site-review-S4ITwBAMeRjxNfQs20YQYvf0yp6HZ8lRIyUajh_ITTc",
+      "scope": "BD55 revision one covers the two-color question for all finite simple binary matroids with singleton deletions. Item 3 also poses separate questions for graphic matroids with at least three colors and for regular or paving matroids with two colors. The source form is an open question, and the cited prior solution provides a negative answer to this selected clause. Appendix A illustrates the obstruction in the broader binary class.",
+      "source_statement": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo, Coherent Colorings of Matroids, arXiv version one, dated December 16, 2026. Section 7, item 3, page 23 asks whether Theorem 1.5 extends to simple binary matroids with two colors. Definition 1.1 on page 4 defines a coherent coloring, Theorem 1.5 on page 5 gives the graphic case, and Section 2.2 on page 7 addresses coincident marks. https://arxiv.org/pdf/2612.26857v1#page=23"
+    },
+    "dependencies": "The frozen target uses Mathlib for the field with two elements, finite sets, complements and linear independence. The pinned Trureturing theorem formalizes the counterexample using binary subset sums and kernel reduction of a finite search. The separate Appendix A example supplies historical context. https://github.com/the-omega-institute/trureturing/blob/068490e4ada1c1650774ddcb0ad5bcabd65b53d3/D5/S3/Combinatorics/Matroids/Representability/BercziSingletonColoring.lean#L234-L246",
+    "domains": "All finite ground sets up to relabeling, all natural coordinate dimensions including zero, all families of nonzero pairwise distinct columns over the field with two elements, and all pairs of distinct marked elements. Both colorings of a deletion use up to two colors, with an empty color class permitted.",
+    "nonvacuity": "Two independent columns give an instance satisfying both deletion premises and the conclusion. The cited example has thirteen distinct nonzero columns spanning a six-dimensional space, and each of its two deletions has a partition into two six-element bases. In any common coloring of this example, the two classes must have six and seven elements, and the larger class must contain both marked elements. The proof checks all four hundred sixty-two six-element subsets of the eleven unmarked elements as the smaller class and finds no valid partition.",
+    "preparer": "site-publication-cd63b11a57b4fda8c898554897e59b4533f92de6",
+    "reviewer": "site-review-S4ITwBAMeRjxNfQs20YQYvf0yp6HZ8lRIyUajh_ITTc",
+    "source_sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc",
+    "target_digest": "faab882a8846c0b17d83e39af6d0ccf604574eccd14b405c6aea887b20f528de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kristóf Bérczi",
+      "Karthekeyan Chandrasekaran",
+      "Tamás Király",
+      "Daniel P. Szabo"
+    ],
+    "locator": "arXiv:2612.26857v1, Section 7, item 3, page 23, simple binary two-color clause",
+    "path": "README.md",
+    "prior_credit": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo posed the simple binary question in item 3. The binary example in their Appendix A has a parallel pair. Trureturing’s Lean result uses a simple binary matroid of rank six on thirteen elements. It verifies two independent color classes after each deletion and rules out a single coloring compatible with both.",
+    "revision": "cd63b11a57b4fda8c898554897e59b4533f92de6",
+    "sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc"
+  },
+  "source_digest": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc",
+  "sources": {
+    "README.md": {
+      "sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Field.ZMod\nimport Mathlib.Data.Finset.BooleanAlgebra\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.LinearAlgebra.LinearIndependent.Defs\n\ndef BercziIndependent {ι : Type*} {d : ℕ} (v : ι → Fin d → ZMod 2) (s : Finset ι) : Prop :=\n  LinearIndependent (ZMod 2) (fun i : s => v i.val)\n\nvariable {E : Type} [Fintype E] [DecidableEq E] {d : ℕ}\n\ndef BercziTwoColorable (v : E → Fin d → ZMod 2) (x : E) : Prop :=\n  ∃ s : Finset E, BercziIndependent v (s.erase x) ∧ BercziIndependent v (sᶜ.erase x)\n\ndef BercziCoherentTwoColorable (v : E → Fin d → ZMod 2) (x y : E) : Prop :=\n  ∃ s : Finset E, (BercziIndependent v (s.erase x) ∧ BercziIndependent v (sᶜ.erase x)) ∧\n    BercziIndependent v (s.erase y) ∧ BercziIndependent v (sᶜ.erase y)\n\n/-- The simple binary, two-color clause of Section 7, item 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type) [Fintype E] [DecidableEq E] (d : ℕ) (v : E → Fin d → ZMod 2),\n    (∀ e, v e ≠ 0) → Function.Injective v → ∀ x y : E,\n    x ≠ y → BercziTwoColorable v x → BercziTwoColorable v y → BercziCoherentTwoColorable v x y\n",
+    "state": "preparing",
+    "target_digest": "faab882a8846c0b17d83e39af6d0ccf604574eccd14b405c6aea887b20f528de"
+  },
+  "target_id": "proposition"
+}
