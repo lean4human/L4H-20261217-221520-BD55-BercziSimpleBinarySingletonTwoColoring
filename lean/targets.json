@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "faab882a8846c0b17d83e39af6d0ccf604574eccd14b405c6aea887b20f528de",
-      "source": {
-        "revision": "cd63b11a57b4fda8c898554897e59b4533f92de6",
-        "path": "README.md",
-        "sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc",
-        "authors": [
-          "Kristóf Bérczi",
-          "Karthekeyan Chandrasekaran",
-          "Tamás Király",
-          "Daniel P. Szabo"
-        ],
-        "locator": "arXiv:2612.26857v1, Section 7, item 3, page 23, simple binary two-color clause",
-        "prior_credit": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo posed the simple binary question in item 3. The binary example in their Appendix A has a parallel pair. Trureturing’s Lean result uses a simple binary matroid of rank six on thirteen elements. It verifies two independent color classes after each deletion and rules out a single coloring compatible with both."
-      },
       "reading": {
         "en": {
           "statement": "Let $M$ be a finite simple binary matroid on $E$, and let $x,y\\in E$ be distinct. Suppose each of $E\\setminus\\{x\\}$ and $E\\setminus\\{y\\}$ can be partitioned into two independent sets of $M$.\n\nMust there be one partition $E=A\\sqcup B$ such that $A\\setminus\\{x\\}$, $B\\setminus\\{x\\}$, $A\\setminus\\{y\\}$ and $B\\setminus\\{y\\}$ are all independent in $M$?",
@@ -38,7 +23,46 @@
           "title": "Bérczi 等人关于简单二元拟阵单元素删除的二着色问题",
           "value": "这一问题考察图拟阵的单元素删除二着色定理能否推广到所有简单二元拟阵。所引 Lean 反证使用两两不同的非零列向量，因此适用于简单情形。图拟阵使用三种及以上颜色的问题，以及正则拟阵与铺砌拟阵的二着色问题，都是第 3 项中的独立问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "If both marks designate the same element, choose either class for that element in a coloring of the common deletion. Removing it recovers the coloring for both checks. A ground set with fewer than two elements supplies no pair of distinct marks. In zero coordinate dimensions every vector is zero, so the nonzero-column hypothesis allows only an empty ground set. If the full matroid already admits a partition into two independent classes, that partition works after both deletions by heredity of independence.",
+        "correspondence": {
+          "conclusion": "One partition of the full ground set must provide independent classes after removing the first marked element and after removing the second. This makes four independence conditions on the same two classes. The cited rank-six example falsifies this universal implication.",
+          "correspondence": "Every finite binary matroid is represented by a finite family of columns over the field with two elements. Choosing coordinates in their span gives a finite dimension. A zero column gives a loop, and two equal nonzero columns give parallel elements. Over this field two nonzero columns are proportional exactly when they are equal. Each partition on a deletion can be extended by placing the deleted element in either class, so the full-ground-set witness in the single-deletion definition adds no constraint. The coherent definition uses one full-ground-set witness for both deletions, as required by Definition 1.1.",
+          "definitions": "One column over the field with two elements represents each ground-set element. A subset is independent when its indexed columns are linearly independent. A color class and its complement encode a partition. Each deletion removes the marked element from whichever class contains it.",
+          "hypotheses": "The ground set is finite. Its columns are nonzero and pairwise distinct in an arbitrary finite coordinate dimension. The two marked elements are distinct. After removing the first marked element, the remaining set has a partition into two independent classes. After removing the second marked element, the remaining set also has such a partition. Each partition may be chosen separately.",
+          "reviewer": "site-review-S4ITwBAMeRjxNfQs20YQYvf0yp6HZ8lRIyUajh_ITTc",
+          "scope": "BD55 revision one covers the two-color question for all finite simple binary matroids with singleton deletions. Item 3 also poses separate questions for graphic matroids with at least three colors and for regular or paving matroids with two colors. The source form is an open question, and the cited prior solution provides a negative answer to this selected clause. Appendix A illustrates the obstruction in the broader binary class.",
+          "source_statement": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo, Coherent Colorings of Matroids, arXiv version one, dated December 16, 2026. Section 7, item 3, page 23 asks whether Theorem 1.5 extends to simple binary matroids with two colors. Definition 1.1 on page 4 defines a coherent coloring, Theorem 1.5 on page 5 gives the graphic case, and Section 2.2 on page 7 addresses coincident marks. https://arxiv.org/pdf/2612.26857v1#page=23"
+        },
+        "dependencies": "The frozen target uses Mathlib for the field with two elements, finite sets, complements and linear independence. The pinned Trureturing theorem formalizes the counterexample using binary subset sums and kernel reduction of a finite search. The separate Appendix A example supplies historical context. https://github.com/the-omega-institute/trureturing/blob/068490e4ada1c1650774ddcb0ad5bcabd65b53d3/D5/S3/Combinatorics/Matroids/Representability/BercziSingletonColoring.lean#L234-L246",
+        "domains": "All finite ground sets up to relabeling, all natural coordinate dimensions including zero, all families of nonzero pairwise distinct columns over the field with two elements, and all pairs of distinct marked elements. Both colorings of a deletion use up to two colors, with an empty color class permitted.",
+        "evidence": {
+          "audit_sha256": "2bd69bc1b75479c032e3e5c8b7f9ed7bce6d9992edaea7c8d472c8604572bc07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3c381d661df895079ab8530db2f7ea5954d6b18bd3974edc7a64b310c7d9a2f"
+        },
+        "nonvacuity": "Two independent columns give an instance satisfying both deletion premises and the conclusion. The cited example has thirteen distinct nonzero columns spanning a six-dimensional space, and each of its two deletions has a partition into two six-element bases. In any common coloring of this example, the two classes must have six and seven elements, and the larger class must contain both marked elements. The proof checks all four hundred sixty-two six-element subsets of the eleven unmarked elements as the smaller class and finds no valid partition.",
+        "preparer": "site-publication-cd63b11a57b4fda8c898554897e59b4533f92de6",
+        "reviewer": "site-review-S4ITwBAMeRjxNfQs20YQYvf0yp6HZ8lRIyUajh_ITTc",
+        "source_sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc",
+        "target_digest": "faab882a8846c0b17d83e39af6d0ccf604574eccd14b405c6aea887b20f528de"
+      },
+      "source": {
+        "authors": [
+          "Kristóf Bérczi",
+          "Karthekeyan Chandrasekaran",
+          "Tamás Király",
+          "Daniel P. Szabo"
+        ],
+        "locator": "arXiv:2612.26857v1, Section 7, item 3, page 23, simple binary two-color clause",
+        "path": "README.md",
+        "prior_credit": "Kristóf Bérczi, Karthekeyan Chandrasekaran, Tamás Király and Daniel P. Szabo posed the simple binary question in item 3. The binary example in their Appendix A has a parallel pair. Trureturing’s Lean result uses a simple binary matroid of rank six on thirteen elements. It verifies two independent color classes after each deletion and rules out a single coloring compatible with both.",
+        "revision": "cd63b11a57b4fda8c898554897e59b4533f92de6",
+        "sha256": "9803139614a405ef437e97fc5a49259ad02cf84219bc3e66f07003b266283efc"
+      },
+      "state": "ready",
+      "target_digest": "faab882a8846c0b17d83e39af6d0ccf604574eccd14b405c6aea887b20f528de"
     }
   }
 }
